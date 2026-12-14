@@ -2,7 +2,7 @@
 
 [English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Русский](README.ru.md)
 
-**0.3.1 · 배틀돌** · [Windows / macOS / Linux](docs/PLATFORM_SUPPORT.md)
+**0.3.2 · battle-doll** · [Windows / macOS / Linux](docs/PLATFORM_SUPPORT.md)
 
 Windows·macOS·Linux에서 스킬을 켠 뒤 새 대화를 열고 “$orbit 읽을 수 있는 작업만 요약하고 아무것도 보내지 마세요”라고 요청하세요. 호스트에 작업 도구가 없다면 상태 글을 붙여 넣어 요약할 수 있습니다. Python은 별도 소스 데모에만 필요합니다.
 

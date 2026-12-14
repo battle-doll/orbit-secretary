@@ -1,8 +1,8 @@
 # Current release scope and future unattended requirements
 
-This document defines the scope of **0.3.1** and separates its recorded evidence from requirements for a possible future unattended edition. It is a technical release reference, not a live publication-status report.
+This document defines the scope of **0.3.2** and separates its recorded evidence from requirements for a possible future unattended edition. It is a technical release reference, not a live publication-status report.
 
-## What 0.3.1 includes
+## What 0.3.2 includes
 
 | Component | Scope |
 |---|---|
@@ -26,7 +26,7 @@ Installation, task-tool availability, delivery evidence and task completion are 
 
 ## Future unattended edition only
 
-The requirements below apply to a possible future unattended product. They are not hidden features of 0.3.1 and do not require end users to perform tests.
+The requirements below apply to a possible future unattended product. They are not hidden features of 0.3.2 and do not require end users to perform tests.
 
 | Future capability | Evidence the implementation would need |
 |---|---|

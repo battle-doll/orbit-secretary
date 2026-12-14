@@ -2,7 +2,7 @@
 
 [English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Русский](README.ru.md)
 
-**0.3.1 · 배틀돌** · [Windows / macOS / Linux](docs/PLATFORM_SUPPORT.md)
+**0.3.2 · battle-doll** · [Windows / macOS / Linux](docs/PLATFORM_SUPPORT.md)
 
 在 Windows、macOS 或 Linux 上启用技能，打开新对话并输入“$orbit 请概述能读取的任务，不要发送任何内容”。如果宿主没有任务工具，可以粘贴进度文本进行总结。仅单独的源码演示需要 Python。
 

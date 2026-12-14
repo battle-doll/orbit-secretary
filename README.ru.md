@@ -2,7 +2,7 @@
 
 [English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Русский](README.ru.md)
 
-**0.3.1 · 배틀돌** · [Windows / macOS / Linux](docs/PLATFORM_SUPPORT.md)
+**0.3.2 · battle-doll** · [Windows / macOS / Linux](docs/PLATFORM_SUPPORT.md)
 
 В Windows, macOS или Linux включите навык и откройте новый чат. Спросите «$orbit Подведи итог по доступным задачам. Ничего не отправляй». Если нет доступа к инструментам задач, вставьте текст отчёта для краткого пересказа. Python нужен только для отдельного примера из исходного кода.
 

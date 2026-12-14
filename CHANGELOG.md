@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2 - 2026-12-15
+
+Use `battle-doll` as the developer name in every language.
+
 ## 0.3.1 — 2026-12-15
 
 - Add five localized briefing checks for Windows, macOS and Linux. Validate the developer alias and support, privacy and terms URLs in both packages.

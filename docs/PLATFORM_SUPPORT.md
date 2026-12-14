@@ -1,10 +1,10 @@
 # Platform support
 
-Version **0.3.1** provides manager-routing and concise-reporting defaults through skill instructions, with a source-only reference evaluator. Platform targets, revision-specific automated checks and native-host acceptance are separate claims.
+Version **0.3.2** provides manager-routing and concise-reporting defaults through skill instructions, with a source-only reference evaluator. Platform targets, revision-specific automated checks and native-host acceptance are separate claims.
 
 | Component | macOS | Windows | Linux |
 |---|---|---|---|
-| Native Codex host acceptance | Earlier limited tool pilot; full 0.3.1 acceptance is not established | Target platform; host E2E not verified | Target platform; host E2E not verified |
+| Native Codex host acceptance | Earlier limited tool pilot; full 0.3.2 acceptance is not established | Target platform; host E2E not verified | Target platform; host E2E not verified |
 | Prior-revision offline/package CI | PASS at `523b092`, Python 3.10 and 3.14 | PASS at `523b092`, Python 3.10 and 3.14 | PASS at `523b092`, Python 3.10 and 3.14 on Ubuntu |
 | Recorded local and host evidence | Historical 0.2.0 suite of 53 tests passed on Python 3.12.14; bounded internal-agent evidence is described in [Validation](VALIDATION.md) | Automated evidence is revision-specific; no native-host E2E claim | Automated evidence is revision-specific; no native-host E2E claim |
 | Observe / Discuss / finite authorized Act | Requires the current host's callable task tools | Same capability requirement; OS support alone does not imply tool availability | Same capability requirement; OS support alone does not imply tool availability |
@@ -68,6 +68,6 @@ Source and skills-only archives intentionally have different README content. The
 
 When task listing or reading is unavailable, Orbit reports the gap and uses supplied evidence. Partial inventories stay partial. When an authorized delegation route is unavailable, it prepares a handoff instead of taking on long direct work. For a quick handoff Orbit skips blocking checks. For requested verification it uses available evidence and bounded host waits within the approved window, then reports any remaining uncertainty. Access to a tool in one development session does not establish availability on another installation.
 
-Disabling the plugin prevents future normal discovery according to the host's behavior. It does not undo completed instructions, retract messages or prove cancellation of already running user work. Version 0.3.1 does not provide verified unattended operation or complete cancellation on OFF. See [Public scope](PUBLIC_SCOPE.md).
+Disabling the plugin prevents future normal discovery according to the host's behavior. It does not undo completed instructions, retract messages or prove cancellation of already running user work. Version 0.3.2 does not provide verified unattended operation or complete cancellation on OFF. See [Public scope](PUBLIC_SCOPE.md).
 
-The 0.3.1 manager routing and concise-report defaults are carried in skill instructions on every platform. The source-only delegation reference evaluator does not add a runtime dependency to the skills-only package, enforce native task routing, or establish new all-platform host evidence.
+The 0.3.2 manager routing and concise-report defaults are carried in skill instructions on every platform. The source-only delegation reference evaluator does not add a runtime dependency to the skills-only package, enforce native task routing, or establish new all-platform host evidence.

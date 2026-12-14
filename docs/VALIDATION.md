@@ -1,6 +1,6 @@
 # Validation evidence
 
-## 0.3.1
+## 0.3.2
 
 Use the [workflow for the selected revision](https://github.com/battle-doll/orbit-secretary/actions/workflows/ci.yml) to check package and offline results. A release run covers Windows, macOS and Linux with Python 3.10 and 3.14. Each package must include the five user guides, an alias-only author, and links to the support, privacy and terms pages. For a native host check, ask for one read-only briefing in the chosen language. Confirm the response preserves task labels and reports unavailable sources before trying delegation.
 

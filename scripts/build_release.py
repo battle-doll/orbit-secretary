@@ -146,7 +146,7 @@ def validate_manifest(files: dict[str, bytes]) -> dict:
     interface = manifest.get("interface", {})
     if manifest.get("author") != {"name": "battle-doll", "url": "https://github.com/battle-doll"}:
         raise PackageError("unexpected author attribution")
-    if not isinstance(interface, dict) or interface.get("developerName") != "배틀돌":
+    if not isinstance(interface, dict) or interface.get("developerName") != "battle-doll":
         raise PackageError("unexpected developer alias")
     base_url = "https://github.com/battle-doll/orbit-secretary"
     if interface.get("websiteURL") != base_url:
