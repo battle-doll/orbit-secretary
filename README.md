@@ -22,9 +22,23 @@ Orbit is a secretary for people who run several long Codex tasks. Get the essent
 |---|---|
 | **Observe — get a briefing** | Lead with progress, meaningful blockers and decisions for you. Important failures and uncertainty stay visible. Reading and reporting alone do not send instructions to your tasks. |
 | **Discuss — choose a direction** | Compare next steps, architecture choices and whether more effort is worthwhile. You choose which tasks to coordinate and how. |
-| **Act — coordinate selected tasks** | Send the instructions you delegate, briefly report what is known — received, started or still unknown — and return to you without waiting for completion. |
+| **Act — coordinate selected tasks** | By default, Orbit sends your instruction once and reports the handoff. Ask it to verify the result if you need evidence of completion. |
 
 Ask for details, evidence or the full available task list when needed. One detailed request does not change the concise default for later replies.
+
+## Choose when Orbit should report back
+
+```text
+$orbit Send the selected task one request to run the tests. Just confirm the handoff.
+```
+
+```text
+$orbit Ask the selected task to run the tests once. Within five minutes, check which tests passed on the requested commit.
+```
+
+The second request keeps Orbit in the current conversation until it can verify the result, reaches a blocker or runs out of time. A result from a different commit leaves this check open. If you stop the check, Orbit reports what it already knows.
+
+Orbit replies in your language and preserves task names, version numbers and error codes. Ask for a specific language to change the reply.
 
 ## Get started
 
@@ -44,7 +58,7 @@ Orbit, ask the task we just selected to organize its pending decisions. Send tha
 
 1. **Read the briefing.** The first report starts at midnight in your timezone. Later reports use the last confirmed report as their starting point. Orbit tells you which information it could not collect.
 2. **Select the work to coordinate.** Choose a task from the briefing or name the task you mean. Orbit identifies the target before sending anything.
-3. **Set the boundaries.** Agree on the objective, allowed instructions, time limit and number of follow-ups. Orbit passes on those instructions in the current conversation, gives a short handoff update and returns to you.
+3. **Set the boundaries.** Agree on the objective, permitted actions, time limit and number of sends. Specify whether you want a receipt or a verified result.
 
 You can also use Orbit only for briefings and discussion. Delegating follow-ups is optional.
 

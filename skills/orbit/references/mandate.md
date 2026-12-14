@@ -11,11 +11,11 @@ Keep the mandate proportional to the task. An immediate answer or brief status c
 | scope / exclusions | Allowed work and no-go actions, with project restrictions preserved |
 | acceptance evidence | Artifacts, checks and thresholds that establish completion |
 | limits / expiry | Small total dispatch cap, resource limits and absolute expiry including timezone |
-| handoff / return | Work already done, remaining work, evidence location and prompt manager handback after receipt |
+| handoff / return | Quick handoff or requested result verification, remaining work, evidence source and stop conditions |
 
 Apply [delegation.md](delegation.md): benchmarks and work estimated at least one minute normally go to a worker; ten minutes or more must be delegated unless the user explicitly requests a direct exception for that work. A missing path does not permit long direct execution. Record the exception reason and scope before unavoidable direct work under ten minutes.
 
-For example, a ten-minute benchmark belongs in an authorized worker task. The manager sends the bounded benchmark assignment, checks receipt/start evidence briefly and returns; it does not spend ten minutes watching. A read-only briefing has no authority to alter managed work. It may be collected by a permitted read-only internal agent; sending an assignment to an existing user-owned task still needs authority for that target.
+For example, a request to dispatch a ten-minute benchmark belongs in an authorized worker task. The manager sends the bounded benchmark assignment, checks receipt/start evidence briefly and returns; it does not spend ten minutes watching. A read-only briefing has no authority to alter managed work. It may be collected by a permitted read-only internal agent; sending an assignment to an existing user-owned task still needs authority for that target.
 
 Within an approved direction, useful assignments include requesting missing evidence, sequencing a prerequisite, restating acceptance criteria and evaluating a bounded alternative. An active task's latest user request takes precedence. A user-decision wait permits requested organization of evidence, never answering or approving on the user's behalf.
 

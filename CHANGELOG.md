@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — 2026-12-14
+
+- Keep the quick handoff for send-only requests. When asked to verify the result, check the correct assignment and revision within the original time and budget.
+- Distinguish failure, cancellation, refusal and pending user decisions. Keep incomplete work visible when another task succeeds.
+- Include English, Korean, Japanese, Simplified Chinese and Russian guides in both archives. Preserve task names and error codes when reporting across languages.
+- Block email addresses, session identifiers, private submission IDs and unreviewed PNG metadata during packaging.
+- Validate both the fast CI matrix and the full three-platform release matrix.
+
 ## 0.2.0
 
 - Briefings lead with progress, meaningful blockers and decisions. Details are available on request; important failures and uncertainty remain visible.

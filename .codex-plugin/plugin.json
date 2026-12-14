@@ -1,6 +1,6 @@
 {
   "name": "orbit-secretary",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A secretary for your Codex tasks: concise progress briefings, direction and ROI discussions, and bounded delegation that keeps the manager conversation available.",
   "author": {
     "name": "battle-doll",
@@ -10,7 +10,7 @@
   "interface": {
     "displayName": "Orbit Secretary",
     "shortDescription": "Your Codex task secretary",
-    "longDescription": "Get the essentials across your Codex tasks in one conversation: progress, meaningful blockers and decisions for you. Discuss priorities and delegate agreed work to authorized tasks or agents. Orbit briefly reports the handoff and returns to you; detailed evidence is available when requested. Task coordination depends on your Codex environment. Unattended recurring management and automatic cancellation of already delivered instructions are not included.",
+    "longDescription": "Get the essentials across your Codex tasks in one conversation: progress, meaningful blockers and decisions for you. Discuss priorities and delegate agreed work to authorized tasks or agents. Choose a quick handoff or ask Orbit to check the result against evidence within your time limit. Task coordination depends on your Codex environment. Unattended recurring management and automatic cancellation of already delivered instructions are not included.",
     "developerName": "battle-doll",
     "category": "Productivity",
     "capabilities": [
@@ -19,7 +19,7 @@
     "defaultPrompt": [
       "Orbit, brief me on changes across my Codex tasks.",
       "Orbit, help me choose which tasks to coordinate.",
-      "Orbit, coordinate this selected task within the scope I approve."
+      "Orbit, ask the selected task to run tests once and verify the result within five minutes."
     ],
     "logo": "./assets/orbit-logo.png",
     "composerIcon": "./assets/orbit-logo.png",

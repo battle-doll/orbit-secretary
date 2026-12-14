@@ -1,13 +1,13 @@
 # Current release scope and future unattended requirements
 
-This document defines the scope of **0.2.0** and separates its recorded evidence from requirements for a possible future unattended edition. It is a technical release reference, not a live publication-status report.
+This document defines the scope of **0.3.0** and separates its recorded evidence from requirements for a possible future unattended edition. It is a technical release reference, not a live publication-status report.
 
-## What 0.2.0 includes
+## What 0.3.0 includes
 
 | Component | Scope |
 |---|---|
 | Installed skill and references | Concise briefings, direction and ROI discussion, and finite, explicitly authorized delegation through available Codex host tools. |
-| Manager behavior | Quick answers and status stay with the manager; benchmarks and longer work follow the documented delegation policy. After dispatch, the manager briefly reports known receipt or start evidence and returns to the user. |
+| Manager behavior | Quick answers and status stay with the manager; benchmarks and longer work follow the documented delegation policy. The default is a quick handoff. A requested result check continues within the authorized limits. |
 | Source-only reference evaluator | Deterministic routing and evidence classification for supplied inputs. It has no host permissions, native dispatch enforcement, timer or scheduler. |
 | Unattended operation and hard OFF | Not included. No recurring supervisor, guaranteed cancellation of in-flight turns, retraction of delivered messages or reversal of completed work is provided. |
 
@@ -17,7 +17,7 @@ The [public scope](PUBLIC_SCOPE.md) and current skill describe the product. Norm
 
 | Evidence | What it establishes | What it does not establish |
 |---|---|---|
-| Recorded macOS local suite: 53 tests PASS on Python 3.12.14 | Offline model, delegation-reference and packaging cases described in [Validation](VALIDATION.md). | Complete native Codex acceptance or results for every subsequent tree change. |
+| Historical 0.2.0 macOS suite: 53 tests PASS on Python 3.12.14 | Offline model, delegation-reference and packaging cases described in [Validation](VALIDATION.md). | Complete native Codex acceptance or results for every subsequent tree change. |
 | Six prior cross-platform CI jobs | Offline/package execution at the exact revision recorded in [Platform support](PLATFORM_SUPPORT.md). | A CI pass for any revision other than the one identified in that record. |
 | Earlier native-tool pilot | One transport receipt, without a correlated worker acknowledgment. | Proven orchestration effect or completed host acceptance. |
 | Bounded internal-agent check | A clear capacity error returned without retry; a separate follow-up to an existing worker produced a correlated acknowledgment, manager handback and subsequently checked synthetic results. | Installed-plugin E2E, unattended supervision or acceptance on every host. |
@@ -26,7 +26,7 @@ Installation, task-tool availability, delivery evidence and task completion are 
 
 ## Future unattended edition only
 
-The requirements below apply to a possible future unattended product. They are not hidden features of 0.2.0 and do not require end users to perform tests.
+The requirements below apply to a possible future unattended product. They are not hidden features of 0.3.0 and do not require end users to perform tests.
 
 | Future capability | Evidence the implementation would need |
 |---|---|

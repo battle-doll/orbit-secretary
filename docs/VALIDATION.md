@@ -1,8 +1,23 @@
 # Validation evidence
 
-Version: `0.2.0`. Updated 2026-09-06. This version adds public defaults for delegation and concise reporting. Package checks, host behavior and marketplace status are separate claims.
+## 0.3.0 review and checks
 
-## Current local evidence
+The review used the [GPT-6.3 Astra prompting guidance](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra) for task completion, user corrections and progress updates. Orbit inherits the host's model and reasoning choices. It requires no new API access.
+
+| Synthetic request or observation | Expected behavior |
+|---|---|
+| Send a test request once. The transport confirms queuing. | Report the handoff promptly and keep acceptance unconfirmed. |
+| Verify tests on commit B. Only commit A passed. | Check B within the remaining time. Report the gap if B is missing. |
+| The user stops while a worker is running. | End observation. Report the last known state without issuing another instruction. |
+| Two workers finish and one asks the user for approval. | Report the verified subset and the outstanding decision. |
+| A worker says “done” with an old decision ID. | Keep the current result unconfirmed. |
+| A Japanese task returns an English error and the user asks in Korean. | Explain the impact in Korean, preserving the title and literal error code. |
+
+The local macOS suite passed 60 tests on Python 3.12.13. The suite covers the offline policy model, decision correlation, expiry, stop conditions, host capability gaps and packaging. Both archives include all five guides. Release checks reject private text patterns and unexpected PNG metadata. These checks sample specific risks and cannot establish absence of every kind of personal information.
+
+For a release tag, check the six [CI jobs](https://github.com/battle-doll/orbit-secretary/actions/workflows/ci.yml) for its exact commit. They exercise the offline model, tests, validation and reproducible builds on Linux, macOS and Windows. Live Codex task behavior, model performance and plugin installation require separate host testing.
+
+## Historical evidence for 0.2.0
 
 | Check | Result | What it establishes |
 |---|---|---|
@@ -17,7 +32,7 @@ Version: `0.2.0`. Updated 2026-09-06. This version adds public defaults for dele
 | Capacity failure fallback | One failed spawn returned without retry or polling | Accurate failure reporting when the host has no available worker slot |
 | Public defaults in package | Required skill and references included in skills-only package | Common behavior does not depend on a nickname, manager chat or personal configuration |
 
-The complete local suite is rerun against the release tree after the code changes. The independent walkthrough used supplied fictional task evidence and did not read, send to, wait on, or modify any real task. The walkthrough distinguishes an effort estimate from an authorized runtime limit. Unknown estimates with an exact direct-handling request require a short scoping step. Extreme finite inputs whose total cannot be represented safely also become an unknown estimate instead of raising an overflow exception.
+The independent walkthrough used supplied fictional task evidence and did not read, send to, wait on, or modify any real task. The walkthrough distinguishes an effort estimate from an authorized runtime limit. Unknown estimates with an exact direct-handling request require a short scoping step. Extreme finite inputs whose total cannot be represented safely also become an unknown estimate instead of raising an overflow exception.
 
 ## Code versus host behavior
 

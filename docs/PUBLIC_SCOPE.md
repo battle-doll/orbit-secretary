@@ -1,6 +1,6 @@
 # Orbit Secretary: public scope
 
-Version: **0.2.0**. Manager-routing and concise-reporting defaults are provided through skill instructions and a source-only reference evaluator. This document describes their scope; earlier designs may discuss future capabilities that are not included.
+Version: **0.3.0**. Manager-routing and concise-reporting defaults are provided through skill instructions and a source-only reference evaluator. This document describes their scope; earlier designs may discuss future capabilities that are not included.
 
 **One channel. Every selected Codex task. Your direction, carried forward.**
 
@@ -14,7 +14,7 @@ Orbit gives long-running-work users one place to review multiple tasks, compare 
 | Discuss | Compare continue, resequence, reduce-scope and stop options; discuss architecture and ROI; draft the management mandate. | User participation for decisions that change objectives, target scope or authority. Suggestions are not approval. |
 | Act | Send a finite set of agreed follow-up instructions to exact selected tasks in the current conversation; check and report delivery evidence. | Explicit user delegation covering the target, objective and action; available host tools; current scope and budget checks. |
 
-Act is a bounded dispatch from the user's current manager conversation. The manager reports the receipt and at most one nonblocking status snapshot, then returns to the user without waiting for completion or doing the worker's implementation in parallel. It is not an unattended scheduler, an always-on manager or permission to keep working after the authorized interaction ends. The package does not create a background continuation as a substitute.
+Act is a bounded dispatch from the user's current manager conversation. By default, the manager reports the receipt and at most one nonblocking snapshot. If you ask for a verified outcome, Orbit checks the specific result in the current conversation within the approved time and budget. It stops at completion, a blocker, a stop request or expiry. It is not an unattended scheduler, an always-on manager or permission to keep working after the authorized interaction ends. The package does not create a background continuation as a substitute.
 
 ## User journey and mandate
 
@@ -22,7 +22,7 @@ Act is a bounded dispatch from the user's current manager conversation. The mana
 2. Orbit collects the authorized briefing interval and reports its coverage. First use starts at local midnight; subsequent reports start at the last completely covered, confirmed cutoff. Missing sources, truncated history and inaccessible hosts remain visible as `PARTIAL` coverage.
 3. User and Orbit select exact targets, agree on direction and decide whether intervention is worth its cost. A task from the inventory is not automatically a managed task.
 4. The user delegates the bounded action. The mandate binds host and task identifiers, project identifier or explicit projectless state, objective, allowed instructions, exclusions, budget and exit conditions. Existing user permission persists within that scope; changed goals or ceilings require an updated decision.
-5. Orbit checks current evidence and tool availability, sends only the authorized assignment and briefly reports receipt, start evidence or uncertainty. It returns without waiting for completion. A queued message is not proof of acceptance or successful work; an uncertain send is not retried blindly.
+5. Orbit checks current evidence and tool availability, sends only the authorized assignment and briefly reports receipt, start evidence or uncertainty. For a quick handoff it returns immediately. For result verification it compares the actual evidence to the agreed criteria and identifies any gaps. A queued message is not proof of acceptance or successful work; an uncertain send is not retried blindly.
 
 Examples of suitable Act requests include a single request for missing test evidence, an agreed prerequisite reorder or an agreed bounded next step for an unfinished task. They require the actual user's delegation; a worker's suggestion cannot grant authority. Waiting for a user approval, conflicting ownership, exhausted budget or changed direction requires a handback rather than an improvised override.
 
@@ -46,7 +46,7 @@ If the required tools are unavailable, Orbit explains the limitation, can discus
 
 ## OFF contract and unattended execution
 
-**Version 0.2.0 does not offer a verified hard-OFF contract.** It provides no unattended schedules, recurring background manager or always-on autonomous intervention. A schedule request results in a proposal and an explanation of the missing execution capability.
+**Version 0.3.0 does not offer a verified hard-OFF contract.** It provides no unattended schedules, recurring background manager or always-on autonomous intervention. A schedule request results in a proposal and an explanation of the missing execution capability.
 
 The following effects must not be claimed merely because the plugin has been disabled:
 
@@ -56,7 +56,7 @@ The following effects must not be claimed merely because the plugin has been dis
 
 Disabling the plugin and interrupting a running task are distinct host controls. A running task can be interrupted through the host's available task controls; disabling Orbit alone does not establish that interruption. Do not label a local flag, offline simulator result or cached instruction as host-level revocation proof.
 
-A future unattended edition requires actual host-owned lifecycle enforcement, revocation at dispatch, schedule cleanup, bounded cancellation, concurrency control and verification under restart and race conditions. Those are requirements for a future unattended edition, not capabilities of 0.2.0. See [current scope and future unattended requirements](PUBLIC_RELEASE_GATES.md).
+A future unattended edition requires actual host-owned lifecycle enforcement, revocation at dispatch, schedule cleanup, bounded cancellation, concurrency control and verification under restart and race conditions. Those are requirements for a future unattended edition, not capabilities of 0.3.0. See [current scope and future unattended requirements](PUBLIC_RELEASE_GATES.md).
 
 ## Platform and validation claims
 

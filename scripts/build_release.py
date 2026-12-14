@@ -22,8 +22,9 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 FIXED_ZIP_TIME = (1980, 1, 1, 0, 0, 0)
 MAX_PUBLIC_FILE_BYTES = 1_000_000
-PUBLIC_FILES = frozenset({
-    ".codex-plugin/plugin.json", "README.md", "LICENSE", "requirements-dev.txt",
+GUIDES = frozenset({"README.md", "README.ko.md", "README.ja.md", "README.zh-CN.md", "README.ru.md"})
+PUBLIC_FILES = GUIDES | frozenset({
+    ".codex-plugin/plugin.json", "LICENSE", "requirements-dev.txt",
     ".github/workflows/ci.yml",
     "docs/PUBLIC_SCOPE.md", "docs/PUBLIC_RELEASE_GATES.md", "docs/VALIDATION.md",
     "docs/PLATFORM_SUPPORT.md", "docs/PRIVACY.md", "docs/TERMS.md", "docs/SUPPORT.md",
@@ -37,12 +38,12 @@ PUBLIC_FILES = frozenset({
 })
 OPTIONAL_PUBLIC_FILES = frozenset({
     "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md",
-    "README.ko.md", "README.en.md", "README.ja.md", "README.zh-CN.md", "README.ru.md",
+    "README.en.md",
     "docs/GETTING_STARTED.md", "docs/MANUAL_MVP.md", "docs/ACCEPTANCE_TESTS.md",
     "docs/PUBLISHING_CHECKLIST.md", "docs/RELEASE_CANDIDATE.md",
     "examples/synthetic-briefing.md", "examples/synthetic-mandate.md",
 })
-SKILLS_ONLY_FILES = frozenset({
+SKILLS_ONLY_FILES = GUIDES | frozenset({
     ".codex-plugin/plugin.json", "LICENSE",
     "docs/PUBLIC_SCOPE.md", "docs/PUBLIC_RELEASE_GATES.md", "docs/VALIDATION.md",
     "docs/PLATFORM_SUPPORT.md", "docs/PRIVACY.md", "docs/TERMS.md", "docs/SUPPORT.md",
@@ -51,40 +52,10 @@ SKILLS_ONLY_FILES = frozenset({
     "skills/orbit/references/acting.md", "skills/orbit/references/delegation.md",
     "assets/orbit-logo.svg", "assets/orbit-logo.png", "assets/social-card.svg", "assets/social-card.png",
 })
-SKILLS_ONLY_README = """# Orbit Secretary (궤도 조정자)
-
-Your Codex tasks. One conversation. Your direction.
-
-Orbit brings task progress into one conversation, helps you choose priorities,
-and carries agreed follow-up instructions to the tasks you select. Reports start
-with the essentials: progress, meaningful blockers and decisions for you.
-Ask for details when you need them; important problems and uncertainty stay visible.
-
-After installing Orbit, open the conversation where you want your briefings
-and call `$orbit`. Ask for a progress report, discuss what deserves attention,
-then choose whether to delegate a follow-up.
-
-Finite interventions follow the time and action limits you choose and run in
-the current conversation. Orbit normally delegates benchmarks and work estimated
-at a minute or more; work estimated at ten minutes or more goes to an authorized
-worker. Without an available route, Orbit prepares the handoff instead of taking
-on long work in the manager conversation. An unavoidable shorter direct action
-needs a brief explanation, and you can explicitly request a direct exception for
-a specific task. After sending, Orbit briefly reports the known state and returns
-to you rather than waiting for completion. These are estimated-work routing rules.
-Unattended recurring management is not included.
-Turning the plugin off does not automatically retract delivered instructions
-or cancel running tasks. Reading and coordinating other tasks requires those
-features to be available in your Codex environment.
-
-- [Feature details](docs/PUBLIC_SCOPE.md)
-- [Privacy](docs/PRIVACY.md)
-- [Support](docs/SUPPORT.md)
-- [Terms](docs/TERMS.md)
-- [MIT license](LICENSE)
-"""
-
 SENSITIVE_PATTERNS = (
+    ("email-address", re.compile(r"[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}\b")),
+    ("private-identifier", re.compile(r"\b(?:appsub_|plugins_|proj_)[A-Za-z0-9_-]{16,}\b")),
+    ("session-id", re.compile(r"(?i)\b[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b")),
     ("absolute-user-path", re.compile(r"(?:/Users/|/home/)[A-Za-z0-9_.-]+/|/var/folders/[A-Za-z0-9_/.-]+|[A-Za-z]:\\Users\\[^\\\s]+\\")),
     ("private-key", re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----")),
     ("provider-key", re.compile(r"\bsk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{20,}")),
@@ -125,7 +96,19 @@ def _read_public_file(root: Path, name: str) -> bytes:
     if name.endswith(".png"):
         if not payload.startswith(b"\x89PNG\r\n\x1a\n"):
             raise PackageError(f"public PNG has an invalid signature: {name}")
-        return payload
+        # Reject unreviewed text, EXIF and other metadata in the two public icons.
+        offset = 8
+        while offset < len(payload):
+            size = int.from_bytes(payload[offset:offset + 4], "big")
+            kind = payload[offset + 4:offset + 8]
+            if kind not in {b"IHDR", b"IDAT", b"IEND", b"pHYs", b"PLTE", b"tRNS", b"sRGB", b"gAMA"}:
+                raise PackageError(f"unexpected PNG metadata in {name}; contents withheld")
+            offset += size + 12
+            if kind == b"IEND" and size == 0 and offset == len(payload):
+                return payload
+            if kind == b"IEND":
+                break
+        raise PackageError(f"invalid PNG or trailing data in {name}")
     try:
         text = payload.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
     except UnicodeDecodeError as exc:
@@ -171,9 +154,7 @@ def variant_files(files: dict[str, bytes], variant: str) -> dict[str, bytes]:
         return dict(files)
     if variant != "skills-only":
         raise PackageError("unknown package variant")
-    result = {name: files[name] for name in sorted(SKILLS_ONLY_FILES)}
-    result["README.md"] = SKILLS_ONLY_README.encode("utf-8")
-    return result
+    return {name: files[name] for name in sorted(SKILLS_ONLY_FILES)}
 
 
 def archive_bytes(files: dict[str, bytes]) -> bytes:

@@ -5,6 +5,7 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import sys
 import tempfile
@@ -62,7 +63,9 @@ class PackagingTests(unittest.TestCase):
     def test_included_private_paths_and_credential_values_block_build_without_echoing(self):
         original = (self.root / "README.md").read_text(encoding="utf-8")
         examples = ("/" + "Users/fictional/private/report.md", "C:" + "\\Users\\fictional\\private.txt",
-                    "sk-" + "proj-" + "x" * 40, "ghp" + "_" + "x" * 40)
+                    "sk-" + "proj-" + "x" * 40, "ghp" + "_" + "x" * 40,
+                    "fictional" + "@example.org", "appsub_" + "a" * 32,
+                    "-".join("a" * length for length in (8, 4, 4, 4, 12)))
         for value in examples:
             with self.subTest(kind=value[:3]):
                 (self.root / "README.md").write_text(original + "\n" + value, encoding="utf-8")
@@ -92,7 +95,25 @@ class PackagingTests(unittest.TestCase):
         self.assertIn("skills/orbit/references/delegation.md", files)
         self.assertFalse(any(name.endswith(".py") or name.startswith(("scripts/", "tests/", ".github/")) for name in files))
         self.assertEqual(validation.broken_links(files), [])
-        self.assertIn(b"Finite interventions", files["README.md"])
+        for name in ("README.md", "README.ko.md", "README.ja.md", "README.zh-CN.md", "README.ru.md"):
+            self.assertEqual(files[name], (self.root / name).read_text(encoding="utf-8").encode("utf-8"))
+            self.assertIn(b"$orbit", files[name])
+
+    def test_png_metadata_and_trailing_bytes_are_blocked(self):
+        icon = self.root / "assets/orbit-logo.png"
+        original = icon.read_bytes()
+        for kind in (b"tEXt", b"iTXt", b"zTXt", b"eXIf"):
+            icon.write_bytes(original[:8] + bytes(4) + kind + bytes(4) + original[8:])
+            with self.assertRaisesRegex(release.PackageError, "unexpected PNG metadata"):
+                release.build(self.root)
+        icon.write_bytes(original + b"private")
+        with self.assertRaisesRegex(release.PackageError, "trailing data"):
+            release.build(self.root)
+
+    def test_missing_translation_blocks_incomplete_release(self):
+        (self.root / "README.ja.md").unlink()
+        with self.assertRaisesRegex(release.PackageError, "required public file is missing"):
+            release.build(self.root)
 
     def test_checksums_and_fixed_zip_metadata_match_written_archives(self):
         result = release.build(self.root)
@@ -141,8 +162,14 @@ class PackagingTests(unittest.TestCase):
         self.assertEqual(workflow["permissions"], {"contents": "read"})
         self.assertEqual(set(workflow["on"]), {"push", "pull_request", "workflow_dispatch"})
         job = workflow["jobs"]["offline-validation"]
-        self.assertEqual(set(job["strategy"]["matrix"]["os"]), {"ubuntu-latest", "macos-latest", "windows-latest"})
-        self.assertEqual(set(job["strategy"]["matrix"]["python-version"]), {"3.10", "3.14"})
+        matrix = job["strategy"]["matrix"]
+        self.assertIn("github.event_name == 'workflow_dispatch'", matrix)
+        self.assertIn("startsWith(github.ref, 'refs/tags/')", matrix)
+        full, quick = [json.loads(value) for value in re.findall(r"'(\{[^']+\})'", matrix)]
+        self.assertEqual(set(full["os"]), {"ubuntu-latest", "macos-latest", "windows-latest"})
+        self.assertEqual(set(full["python-version"]), {"3.10", "3.14"})
+        self.assertEqual({(case["os"], case["python-version"]) for case in quick["include"]},
+                         {("ubuntu-latest", "3.10"), ("ubuntu-latest", "3.14")})
         self.assertEqual(job["env"]["PYTHONTZPATH"], "")
         runs = [step["run"] for step in job["steps"] if "run" in step]
         self.assertIn("python -m pip install -r requirements-dev.txt", runs)

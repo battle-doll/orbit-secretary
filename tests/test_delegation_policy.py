@@ -9,7 +9,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from delegation_policy import (
     DelegationPath, PathKind, SendState, UnavoidableDirect, UserDirectOverride,
-    Work, WorkKind, WorkerResponse, WorkerState, after_send, route_work,
+    VerificationWindow, Work, WorkKind, WorkerResponse, WorkerState, after_send, route_work,
 )
 
 
@@ -166,6 +166,66 @@ class RoutingTests(unittest.TestCase):
 
 
 class HandoffTests(unittest.TestCase):
+    def setUp(self):
+        self.window = VerificationWindow("job", 45, requested=True, authorized=True,
+                                         bounded_wait_available=True)
+
+    def test_explicit_verification_respects_remaining_deadline(self):
+        for remaining in (45, 3, 1):
+            result = after_send("job", SendState.SENT, request_snapshot=True,
+                                verification=replace(self.window, remaining_seconds=remaining))
+            self.assertEqual(result.next_action, "AWAIT_CORRELATED_RESULT")
+            self.assertEqual(result.result_wait_limit_seconds, remaining)
+            self.assertEqual(result.additional_snapshots, 0)
+            self.assertFalse(result.wait_loop_allowed)
+            self.assertFalse(result.further_dispatch_authorized)
+        handoff = after_send("job", SendState.SENT, verification=replace(self.window, requested=False))
+        self.assertEqual(handoff.next_action, "RETURN_TO_USER")
+
+    def test_stop_expiry_and_invalid_scope_block_further_checks(self):
+        windows = [replace(self.window, remaining_seconds=value)
+                   for value in (0, -1, None, True, float("inf"), "20")]
+        windows.extend([replace(self.window, stopped=True), replace(self.window, authorized=False),
+                        replace(self.window, decision_id="prior-job")])
+        for window in windows:
+            with self.subTest(window=window):
+                result = after_send("job", SendState.SENT, verification=window, request_snapshot=True)
+                self.assertEqual(result.next_action, "RETURN_TO_USER")
+                self.assertEqual((result.additional_snapshots, result.result_wait_limit_seconds), (0, 0))
+
+    def test_no_wait_on_unclear_transport_or_missing_host_capability(self):
+        for state, window, reason in (
+            (SendState.UNKNOWN, self.window, "RECONCILE_UNKNOWN_SEND"),
+            (SendState.SENT, replace(self.window, bounded_wait_available=False), "BOUNDED_WAIT_UNAVAILABLE"),
+        ):
+            result = after_send("job", state, request_snapshot=True, verification=window)
+            self.assertIn(reason, result.reasons)
+            self.assertEqual(result.additional_snapshots, 1)
+            self.assertEqual(result.result_wait_limit_seconds, 0)
+            self.assertFalse(result.further_dispatch_authorized)
+
+    def test_completion_claim_needs_result_check_for_current_decision(self):
+        claim = WorkerResponse("job", WorkerState.COMPLETED)
+        result = after_send("job", SendState.SENT, verification=self.window, response=claim)
+        self.assertEqual(result.next_action, "CHECK_RESULT_EVIDENCE")
+        self.assertEqual(result.worker_state, "COMPLETION_UNVERIFIED")
+        done = replace(claim, completion_evidence_verified=True)
+        verified = after_send("job", SendState.SENT, verification=self.window, response=done)
+        self.assertEqual(verified.next_action, "RETURN_TO_USER")
+        stale = after_send("job", SendState.SENT, verification=self.window,
+                           response=replace(done, decision_id="older"))
+        self.assertEqual(stale.worker_state, "ACK_UNKNOWN")
+        self.assertEqual(stale.next_action, "AWAIT_CORRELATED_RESULT")
+
+    def test_worker_blockers_end_the_attempt_without_resend(self):
+        for state in (WorkerState.DECLINED, WorkerState.NEEDS_USER, WorkerState.FAILED, WorkerState.CANCELLED):
+            result = after_send("job", SendState.SENT, request_snapshot=True,
+                                verification=self.window, response=WorkerResponse("job", state))
+            self.assertEqual(result.worker_state, state.value)
+            self.assertEqual(result.next_action, "RETURN_TO_USER")
+            self.assertFalse(result.further_dispatch_authorized)
+            self.assertEqual(result.additional_snapshots, 0)
+
     def test_send_receipt_is_distinct_from_acceptance_running_and_completion(self):
         sent = after_send("synthetic-decision", SendState.SENT)
         self.assertEqual((sent.send_state, sent.worker_state), ("SENT", "ACK_UNKNOWN"))

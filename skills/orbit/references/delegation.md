@@ -31,10 +31,10 @@ Keep expected effort separate from authorized duration or expiry. An estimate of
 
 Retain exact targets, exclusions, budget and expiry. Delegation grants no new project, deployment, external-message, credential, destructive-action or trading permission. Propagate constraints to the worker. Use a scoped decision ID and avoid self-targeting, another supervisor, duplicate sends and unlimited recursive delegation.
 
-## Send, briefly check, return
+## Preserve the requested outcome
 
-Use [acting.md](acting.md) for a scoped send. After dispatch, use its receipt and, if available and useful, at most one nonblocking status snapshot. For a native `wait_threads` tool that supports it, use `timeoutMs: 0`; never omit a timeout in favor of the tool's long default wait. If no nonblocking check exists, return the receipt and mark unconfirmed state honestly.
+Decide whether the user wants a quick handoff or a verified result before assigning work. A request to send once defaults to a handoff. A request for a finished result, including a briefing you delegate internally, makes the manager responsible for collecting the result within the current scope. Follow [acting.md](acting.md) for both paths.
 
-Do not wait until the worker finishes, poll repeatedly, or implement the same work alongside the worker. Tell the user which task received the assignment and its currently evidenced state, then end the manager response so the user can make the next request. If a result already arrived, a short summary is appropriate. Otherwise, use the worker's own task for ongoing work; do not promise an automatic completion notification unless an actual host capability provides one.
+Preserve the user's model and reasoning settings. Where disclosure is required, give the manager and worker roles and the exact host-reported settings before assignment. Mark hidden values unknown. Confirm the actual route from the receipt if available. A model's ability to reason for longer does not extend a mandate.
 
-A new user request or an actually delivered completion event can justify a later brief update. It does not authorize a permanent observation loop. See [reporting.md](reporting.md) for the distinction between sent, accepted, running and completed.
+For multiple targets, track a separate decision ID, evidence and outcome for each. Continue independent authorized work if another target is blocked. Distinguish a tool's capacity failure from uncertain transport. Try another authorized route only if the prior attempt is known to have sent nothing. Never redirect a task-specific instruction to another target.

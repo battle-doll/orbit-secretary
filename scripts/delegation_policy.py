@@ -210,6 +210,22 @@ class WorkerState(str, Enum):
     ACCEPTED = "ACCEPTED"
     RUNNING = "RUNNING"
     COMPLETED = "COMPLETED"
+    DECLINED = "DECLINED"
+    NEEDS_USER = "NEEDS_USER"
+    FAILED = "FAILED"
+    CANCELLED = "CANCELLED"
+
+
+@dataclass(frozen=True)
+class VerificationWindow:
+    """Caller supplies the time left under the original mandate for this decision."""
+
+    decision_id: str
+    remaining_seconds: int
+    requested: bool = False
+    authorized: bool = False
+    bounded_wait_available: bool = False
+    stopped: bool = False
 
 
 @dataclass(frozen=True)
@@ -233,18 +249,22 @@ class HandoffDecision:
     further_dispatch_authorized: bool = False
     enforcement_scope: str = "reference_only"
     execution_authority_granted: bool = False
+    result_wait_limit_seconds: int = 0
 
 
 def after_send(
     decision_id: str, send_state: SendState, *, response: WorkerResponse | None = None,
     snapshots_taken: int = 0, request_snapshot: bool = False,
+    verification: VerificationWindow | None = None,
 ) -> HandoffDecision:
-    """Plan at most one nonblocking snapshot, then return to the user.
+    """Default to a quick handoff. Optionally plan one bounded result check.
 
     SENT is a send receipt, not worker acceptance. A response must match the
     decision ID. Claimed completion without verified acceptance evidence remains
     COMPLETION_UNVERIFIED. The caller must carry snapshots_after_decision forward;
     this pure function has no persistent counter or real-time enforcement.
+    Recompute the remaining budget before each call. A suggested wait is
+    scoped to one decision and grants no authority for dispatch or polling.
     """
     reasons = []
     known_send = send_state if isinstance(send_state, SendState) else SendState.UNKNOWN
@@ -259,10 +279,8 @@ def after_send(
             else:
                 worker = "COMPLETION_UNVERIFIED"
                 reasons.append("WORKER_CLAIM_IS_NOT_VERIFIED_COMPLETION")
-        elif response.state is WorkerState.RUNNING:
-            worker = "RUNNING"
-        elif response.state is WorkerState.ACCEPTED:
-            worker = "ACCEPTED"
+        elif isinstance(response.state, WorkerState):
+            worker = response.state.value
         else:
             reasons.append("WORKER_STATE_UNKNOWN")
     else:
@@ -273,9 +291,33 @@ def after_send(
     if not counter_valid:
         reasons.append("SNAPSHOT_COUNT_UNKNOWN_OR_INVALID")
     used = snapshots_taken if counter_valid else 1
-    can_snapshot = (request_snapshot is True and counter_valid and used == 0
-                    and _exact_id(decision_id) and known_send is not SendState.NOT_SENT
-                    and worker != "COMPLETED")
+    pending = worker in ("ACCEPTED", "RUNNING", "ACK_UNKNOWN")
+    can_check = (_exact_id(decision_id) and known_send is not SendState.NOT_SENT
+                 and counter_valid)
+    if verification is not None:
+        if (not isinstance(verification, VerificationWindow)
+                or verification.decision_id != decision_id
+                or verification.stopped is not False
+                or verification.authorized is not True
+                or type(verification.remaining_seconds) is not int
+                or verification.remaining_seconds <= 0):
+            can_check = False
+            reasons.append("VERIFICATION_OUTSIDE_ACTIVE_WINDOW")
+        elif can_check and verification.requested is True:
+            if worker == "COMPLETION_UNVERIFIED":
+                return HandoffDecision(known_send.value, worker, "CHECK_RESULT_EVIDENCE",
+                                       tuple(reasons), 0, used)
+            if pending and known_send is SendState.SENT:
+                if verification.bounded_wait_available is True:
+                    return HandoffDecision(
+                        known_send.value, worker, "AWAIT_CORRELATED_RESULT", tuple(reasons), 0, used,
+                        result_wait_limit_seconds=verification.remaining_seconds,
+                    )
+                reasons.append("BOUNDED_WAIT_UNAVAILABLE")
+            elif pending:
+                reasons.append("RECONCILE_UNKNOWN_SEND")
+    can_snapshot = (request_snapshot is True and can_check and used == 0
+                    and (pending or worker == "COMPLETION_UNVERIFIED"))
     extra = 1 if can_snapshot else 0
     return HandoffDecision(
         send_state=known_send.value, worker_state=worker,
