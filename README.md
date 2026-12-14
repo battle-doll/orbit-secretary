@@ -2,6 +2,10 @@
 
 [English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Русский](README.ru.md)
 
+**0.3.1 · 배틀돌** · [Windows / macOS / Linux](docs/PLATFORM_SUPPORT.md)
+
+On Windows, macOS or Linux, enable the skill and start a new conversation. Try “$orbit Summarize the tasks you can read. Do not send anything.” If the host lacks task tools, paste a status update for a text-only summary. Python is only needed for the separate source demo.
+
 **Your Codex tasks. One conversation. Your direction.**
 
 > When countless tasks follow their own orbits, Orbit watches, weighs the choices and adjusts their courses to help them avoid collisions.

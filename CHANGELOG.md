@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 — 2026-12-15
+
+- Add five localized briefing checks for Windows, macOS and Linux. Validate the developer alias and support, privacy and terms URLs in both packages.
+
 ## 0.3.0 — 2026-12-14
 
 - Keep the quick handoff for send-only requests. When asked to verify the result, check the correct assignment and revision within the original time and budget.

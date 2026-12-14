@@ -2,6 +2,10 @@
 
 [English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Русский](README.ru.md)
 
+**0.3.1 · 배틀돌** · [Windows / macOS / Linux](docs/PLATFORM_SUPPORT.md)
+
+Windows、macOS、Linux でスキルを有効にし、新しい会話で「$orbit 読み取れるタスクを要約し、何も送信しないでください」と依頼します。タスク用ツールがない場合は、状況を貼り付けて要約できます。Python は別配布のソースデモでのみ必要です。
+
 **複数の Codex タスクを、ひとつの会話で。あなたが決めた方向へ。**
 
 > 無数のタスクがそれぞれの軌道を巡るとき、互いに衝突しないよう見守り、判断し、軌道を調整する存在。

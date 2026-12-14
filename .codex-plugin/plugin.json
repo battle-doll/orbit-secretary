@@ -1,6 +1,6 @@
 {
   "name": "orbit-secretary",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "A secretary for your Codex tasks: concise progress briefings, direction and ROI discussions, and bounded delegation that keeps the manager conversation available.",
   "author": {
     "name": "battle-doll",
@@ -11,7 +11,7 @@
     "displayName": "Orbit Secretary",
     "shortDescription": "Your Codex task secretary",
     "longDescription": "Get the essentials across your Codex tasks in one conversation: progress, meaningful blockers and decisions for you. Discuss priorities and delegate agreed work to authorized tasks or agents. Choose a quick handoff or ask Orbit to check the result against evidence within your time limit. Task coordination depends on your Codex environment. Unattended recurring management and automatic cancellation of already delivered instructions are not included.",
-    "developerName": "battle-doll",
+    "developerName": "배틀돌",
     "category": "Productivity",
     "capabilities": [
       "Write"
@@ -23,7 +23,11 @@
     ],
     "logo": "./assets/orbit-logo.png",
     "composerIcon": "./assets/orbit-logo.png",
-    "brandColor": "#101B30"
+    "brandColor": "#101B30",
+    "websiteURL": "https://github.com/battle-doll/orbit-secretary",
+    "supportURL": "https://github.com/battle-doll/orbit-secretary/blob/codex/release-prep/docs/SUPPORT.md",
+    "privacyPolicyURL": "https://github.com/battle-doll/orbit-secretary/blob/codex/release-prep/docs/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/battle-doll/orbit-secretary/blob/codex/release-prep/docs/TERMS.md"
   },
   "license": "MIT",
   "keywords": [

@@ -1,6 +1,6 @@
 # Orbit Secretary: public scope
 
-Version: **0.3.0**. Manager-routing and concise-reporting defaults are provided through skill instructions and a source-only reference evaluator. This document describes their scope; earlier designs may discuss future capabilities that are not included.
+Version: **0.3.1**. Manager-routing and concise-reporting defaults are provided through skill instructions and a source-only reference evaluator. This document describes their scope; earlier designs may discuss future capabilities that are not included.
 
 **One channel. Every selected Codex task. Your direction, carried forward.**
 
@@ -46,7 +46,7 @@ If the required tools are unavailable, Orbit explains the limitation, can discus
 
 ## OFF contract and unattended execution
 
-**Version 0.3.0 does not offer a verified hard-OFF contract.** It provides no unattended schedules, recurring background manager or always-on autonomous intervention. A schedule request results in a proposal and an explanation of the missing execution capability.
+**Version 0.3.1 does not offer a verified hard-OFF contract.** It provides no unattended schedules, recurring background manager or always-on autonomous intervention. A schedule request results in a proposal and an explanation of the missing execution capability.
 
 The following effects must not be claimed merely because the plugin has been disabled:
 
@@ -56,7 +56,7 @@ The following effects must not be claimed merely because the plugin has been dis
 
 Disabling the plugin and interrupting a running task are distinct host controls. A running task can be interrupted through the host's available task controls; disabling Orbit alone does not establish that interruption. Do not label a local flag, offline simulator result or cached instruction as host-level revocation proof.
 
-A future unattended edition requires actual host-owned lifecycle enforcement, revocation at dispatch, schedule cleanup, bounded cancellation, concurrency control and verification under restart and race conditions. Those are requirements for a future unattended edition, not capabilities of 0.3.0. See [current scope and future unattended requirements](PUBLIC_RELEASE_GATES.md).
+A future unattended edition requires actual host-owned lifecycle enforcement, revocation at dispatch, schedule cleanup, bounded cancellation, concurrency control and verification under restart and race conditions. Those are requirements for a future unattended edition, not capabilities of 0.3.1. See [current scope and future unattended requirements](PUBLIC_RELEASE_GATES.md).
 
 ## Platform and validation claims
 

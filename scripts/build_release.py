@@ -144,6 +144,16 @@ def validate_manifest(files: dict[str, bytes]) -> dict:
     if any(key in manifest for key in ("mcpServers", "mcp", "hooks", "apps", "commands", "agents")):
         raise PackageError("manual skills-only release cannot declare an executable integration")
     interface = manifest.get("interface", {})
+    if manifest.get("author") != {"name": "battle-doll", "url": "https://github.com/battle-doll"}:
+        raise PackageError("unexpected author attribution")
+    if not isinstance(interface, dict) or interface.get("developerName") != "배틀돌":
+        raise PackageError("unexpected developer alias")
+    base_url = "https://github.com/battle-doll/orbit-secretary"
+    if interface.get("websiteURL") != base_url:
+        raise PackageError("unexpected website")
+    for key, title in (("supportURL", "SUPPORT"), ("privacyPolicyURL", "PRIVACY"), ("termsOfServiceURL", "TERMS")):
+        if interface.get(key) != f"{base_url}/blob/codex/release-prep/docs/{title}.md":
+            raise PackageError("unexpected listing URL")
     if not isinstance(interface, dict) or interface.get("capabilities", []) not in ([], ["Write"]):
         raise PackageError("release cannot claim capabilities beyond its finite authorized Write scope")
     return manifest

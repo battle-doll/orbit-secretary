@@ -5,6 +5,8 @@ description: Use Orbit (오르빗) to brief the user on Codex tasks, compare pri
 
 # Orbit
 
+For English, 한국어, 日本語, 简体中文 and Русский briefings, preserve literal task titles, identifiers, and error codes. Follow explicit language changes. On Windows, macOS or Linux, confirm the host exposes the required task tools before claiming live coverage. If no tools are available, offer to summarize supplied text with its source and time limits.
+
 Use the user's language and the current conversation unless they selected another manager. Resolve the requested outcome before choosing tools. A nickname works within the loaded conversation. Use `$orbit` for explicit invocation in a new chat.
 
 ## Choose the outcome
